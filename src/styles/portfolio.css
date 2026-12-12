@@ -43,37 +43,12 @@ h1 span{display:block;color:var(--ac2)}
 .ph{position:relative;justify-self:center;width:min(100%,400px)}
 .ph::before{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--bd);border-radius:28px}
 .ph img{position:relative;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;border-radius:28px;display:block;box-shadow:0 30px 80px -30px var(--glow)}
-/* Entrance and depth belong only to the opening portrait. */
-#inicio .ph{
-  transform-style:preserve-3d;
-  transform:perspective(1400px) rotateX(3deg) rotateY(-7deg);
-  transition:transform 250ms cubic-bezier(0.23,1,0.32,1);
-}
-#inicio .ph::before{
-  background:var(--bg2);
-  transform:translateZ(-20px);
-  box-shadow:12px 18px 32px -18px var(--glow);
-}
-#inicio .ph img{
-  transform:translateZ(28px);
-  animation:portrait-arrive 900ms cubic-bezier(0.23,1,0.32,1) 80ms backwards;
-}
 #inicio>div:first-child{
   animation:intro-arrive 600ms cubic-bezier(0.23,1,0.32,1) backwards;
-}
-@keyframes portrait-arrive{
-  from{opacity:0;transform:translate3d(48px,24px,90px) rotateY(12deg) scale(.96)}
-  to{opacity:1;transform:translateZ(28px)}
 }
 @keyframes intro-arrive{
   from{opacity:0;transform:translateY(18px)}
   to{opacity:1;transform:translateY(0)}
-}
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-  #inicio .ph:hover{transform:perspective(1400px) rotateX(0deg) rotateY(0deg)}
-}
-@media(prefers-reduced-motion:reduce){
-  #inicio .ph,#inicio .ph img{transform:none}
 }
 .scroll{position:absolute;bottom:18px;left:50%;font-size:.7rem;letter-spacing:.2em;color:var(--mut)}
 .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}

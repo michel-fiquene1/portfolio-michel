@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useLanguage } from "../../context/LanguageContext.jsx";
-import { mountPortrait } from "../../engines/portrait.js";
 import "../../styles/hero.css";
 const WP = [
   "Estudante de Análise e Desenvolvimento de Sistemas",
@@ -14,14 +13,7 @@ const WE = [
 ];
 export default function Hero() {
   const { language, t } = useLanguage();
-  const heroRef = useRef(null);
-  const translateRef = useRef(t);
-  translateRef.current = t;
   const [role, setRole] = useState("");
-  useEffect(
-    () => mountPortrait(heroRef.current, (text) => translateRef.current(text)),
-    [],
-  );
   useEffect(() => {
     const words = language === "en" ? WE : WP;
     const reduced = window.matchMedia("(prefers-reduced-motion:reduce)");
@@ -63,7 +55,7 @@ export default function Hero() {
     };
   }, [language]);
   return (
-    <section id="inicio" ref={heroRef}>
+    <section id="inicio">
       <div className="hero-copy">
         <span className="badge">
           <i />
