@@ -17,6 +17,8 @@
 
 # Dependências, logs e evidências locais
 node_modules/
+dist/
+.vite/
 output/
 .playwright-cli/
 test-results/

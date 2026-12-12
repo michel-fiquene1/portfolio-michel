@@ -1,126 +1,163 @@
 # Michel Fiquene — Portfólio profissional
 
-Portfólio de Michel Fiquene, estudante de Análise e Desenvolvimento de Sistemas e Administração, com projetos, habilidades, experiência, certificações e canais de contato. A versão estática preserva o design e os recursos do HTML original.
+[Português](README.md) · [English](README.en.md)
 
-## Recursos
+Portfólio profissional de Michel Fiquene, estudante de Análise e Desenvolvimento de Sistemas e Administração. Reúne projetos de tecnologia, experiência, habilidades, certificações e contatos em uma aplicação React com Vite, preservando a identidade visual e as experiências interativas do portfólio original.
 
-- Apresentação profissional e navegação por seções.
-- Projetos com imagens e links para demonstrações e GitHub.
-- Interface responsiva, tradução português/inglês e temas claro/escuro.
-- Assistente virtual local com respostas por palavras-chave e atalhos para as seções.
-- Michel Rally: minijogo em Canvas, com controles por teclado e botões para celular.
-- Formulário de contato que abre o aplicativo de e-mail por meio de `mailto:`.
+**[Visitar o portfólio](https://portifolio-profissional-michel.netlify.app/)** · **[Explorar o código](https://github.com/michel-fiquene1/portfolio-michel)**
 
-## Tecnologias e dependências
+## Capturas da aplicação
 
-HTML, CSS e JavaScript nativos, com SVG e Canvas. Não há framework, backend, etapa de compilação ou pacote de terceiros necessário para servir o site.
+As imagens abaixo mostram a aplicação em desktop e celular.
 
-A fonte **Space Grotesk** é carregada pelo Google Fonts. Se esse serviço estiver indisponível, o navegador utiliza as fontes alternativas definidas no CSS. As fotografias e capturas dos projetos estão armazenadas em `public/assets/images/`.
+![Portfólio de Michel Fiquene em desktop](docs/screenshots/desktop.png)
 
-| Recurso local | Uso |
+![Portfólio de Michel Fiquene em celular](docs/screenshots/mobile.png)
+
+## Funcionalidades
+
+- Navegação por apresentação, sobre, habilidades, projetos, experiência, certificações, Michel Rally e contato.
+- Retrato tecnológico em Canvas construído com caracteres a partir da fotografia original, com animação de entrada, interação com o cursor e controle de pausa.
+- Projetos com capturas e links para demonstrações e código: Gestor Financeiro, MM Negócios, CaisGuard Fusion, Checklist de Tarefas e DuoLab.
+- Temas claro e escuro e interface em português e inglês, com preferências preservadas no navegador.
+- Assistente virtual local com personagem, perguntas sugeridas, identificação de palavras-chave, respostas nos dois idiomas e atalhos para as seções.
+- Michel Rally em Canvas 2D, com vidas, insights, obstáculos, dificuldade progressiva, salto, abaixamento, pausa, reinício e informações profissionais durante o percurso.
+- Layout responsivo, menu móvel, foco por teclado, textos alternativos e adaptação à preferência por movimento reduzido.
+- Contato por e-mail, LinkedIn e WhatsApp. O formulário prepara uma mensagem por `mailto:` e abre o aplicativo de e-mail do visitante.
+
+O assistente utiliza uma base local de respostas; não depende de uma API de IA ou serviço pago. O formulário não envia mensagens por um backend: o visitante precisa concluir o envio no seu aplicativo de e-mail.
+
+## Tecnologias
+
+| Tecnologia | Responsabilidade |
 | --- | --- |
-| `michel-logo.jpg` | Foto do cabeçalho e ícone da aba |
-| `michel-perfil.jpg` | Retrato principal |
-| `michel-sobre.jpg` | Foto da seção Sobre |
-| `gestor-financeiro.png` | Captura do Gestor Financeiro |
-| `mm-negocios.png` | Captura do catálogo MM Negócios |
-| `checklist-tarefas.png` | Captura do Checklist de Tarefas |
+| React 19 e React DOM | Componentes, JSX, estado, eventos, Context API e ciclo de vida |
+| Vite 7 e plugin React | Desenvolvimento local, transformação de JSX e build de produção |
+| JavaScript e CSS | Lógica da interface, estilos, temas, animações e responsividade |
+| Canvas 2D e SVG | Retrato interativo, Michel Rally, personagem e ícones |
+| Node.js e npm | Ferramentas de desenvolvimento, dependências e verificações |
+| Netlify | Hospedagem da saída estática gerada pelo Vite |
 
-O CSS, os dois blocos de JavaScript, os ícones SVG e o desenho do Rally em Canvas permanecem em `public/index.html`. Nenhuma biblioteca JavaScript externa é carregada.
+A fonte Space Grotesk é carregada pelo Google Fonts, com fontes alternativas definidas no CSS. Fotografias e capturas dos projetos ficam em `public/assets/images/`.
 
-O assistente não utiliza um serviço de IA ou uma API externa. As preferências de idioma, tema e desligamento do assistente ficam no `localStorage` do navegador. O formulário não envia mensagens a um servidor: o visitante precisa de um aplicativo de e-mail configurado e deve concluir o envio nele.
+## Arquitetura
 
-## Estrutura
+As seções são componentes React independentes. Listas de projetos, experiências, habilidades e certificações utilizam dados separados da apresentação. Componentes compartilhados reúnem elementos recorrentes da interface.
 
 ```text
 portfolio-michel/
 ├── public/
-│   ├── index.html          # Página principal do portfólio
-│   └── assets/
-│       └── images/         # Fotografias e capturas dos projetos
-├── scripts/               # Servidor local e verificações
-├── .gitignore
-├── netlify.toml
+│   └── assets/images/       # Fotografias e capturas originais
+├── src/
+│   ├── components/
+│   │   ├── layout/          # Cabeçalho, navegação e rodapé
+│   │   ├── sections/        # Hero, About, Skills, Projects e demais seções
+│   │   ├── ui/              # Elementos compartilhados
+│   │   ├── assistant/       # Interface e interações do assistente
+│   │   └── game/            # Interface React do Michel Rally
+│   ├── context/            # Preferências de tema e idioma
+│   ├── data/               # Conteúdo profissional, traduções e respostas
+│   ├── hooks/              # Comportamentos reutilizáveis da página
+│   ├── utils/              # Funções de tradução e preparação do contato
+│   ├── engines/            # Renderização do retrato e do jogo em Canvas
+│   ├── styles/             # Estilos preservados e efeitos da Hero
+│   ├── App.jsx             # Composição da aplicação
+│   └── main.jsx            # Inicialização do React
+├── tests/                  # Verificações executadas por npm run check
+├── docs/screenshots/       # Capturas reais desktop e mobile
+├── index.html              # Entrada do Vite e metadados
 ├── package.json
+├── package-lock.json
+├── vite.config.js
+├── netlify.toml
 └── README.md
 ```
 
-Somente `public/` deve ser publicada. O HTML original, preservado localmente como `Portfolio_Michel_V6_Experiencia.html`, e as evidências em `output/` são ignorados pelo Git e ficam fora da pasta pública.
+### Componentes e estado
 
-## Executar localmente
+Os componentes principais são `Header`, `Footer`, `Hero`, `About`, `Skills`, `Projects`, `Experience`, `Certifications`, `Contact`, `Assistant` e `MichelRally`. A interface compartilha `SectionTitle`, `ProjectCard`, `CircuitCard`, `Tags` e `Icon`.
 
-Para utilizar os comandos de desenvolvimento, instale **Node.js 22 ou superior**, com npm. Não é necessário executar `npm install`.
+| Área | Implementação |
+| --- | --- |
+| Layout e seções | Componentes JSX organizam a navegação e o conteúdo, com props e renderização de listas onde os elementos se repetem. |
+| Tema | `ThemeContext` compartilha o tema e sua alternância; a preferência fica em `localStorage`, com inicialização antes da renderização para evitar o tema incorreto no carregamento. |
+| Idioma | `LanguageContext` compartilha o idioma e a tradução de textos, metadados e rótulos. Os dados PT/EN são locais. |
+| Assistente | `Assistant` controla abertura, mensagens, entrada e desligamento com estado React; palavras-chave e respostas ficam em `src/data/`. |
+| Michel Rally | `MichelRally` controla a interface e recebe o estado relevante do motor. A física e o desenho do Canvas ficam em `src/engines/rally.js`. |
+| Hero | `Hero` mantém o texto animado e integra o motor do retrato por refs e efeitos, usando a fotografia original como fonte. |
 
-Na raiz do projeto:
+O estado de animação por frame permanece nos motores de Canvas. Os efeitos gerenciam listeners, timers, observadores e `requestAnimationFrame`, com descarte ao desmontar os componentes. O jogo pausa quando a página perde visibilidade ou sua seção deixa a área visível.
+
+As chaves locais `th` (tema), `lg` (idioma) e `bo` (assistente desligado) preservam as preferências da versão anterior no mesmo domínio.
+
+## Instalação e desenvolvimento
+
+Requisito: **Node.js 22 ou superior**, com npm. Para a linha 22, utilize **22.12 ou superior**, compatível com o Vite 7.
 
 ```sh
+git clone https://github.com/michel-fiquene1/portfolio-michel.git
+cd portfolio-michel
+npm install
 npm run dev
 ```
 
-Abra [http://localhost:4173](http://localhost:4173). Encerre o servidor com `Ctrl+C`.
+Abra o endereço local exibido pelo Vite no terminal. Encerre o servidor com `Ctrl+C`.
 
-Para executar as verificações estáticas disponíveis:
+| Comando | Uso |
+| --- | --- |
+| `npm install` | Instala as dependências do projeto |
+| `npm run dev` | Inicia o servidor de desenvolvimento do Vite |
+| `npm run check` | Executa as verificações configuradas com o runner de testes do Node |
+| `npm run build` | Gera a aplicação de produção em `dist/` |
+| `npm run preview` | Serve localmente o build de `dist/` para inspeção |
+
+Para conferir a versão de produção:
 
 ```sh
 npm run check
+npm run build
+npm run preview
 ```
 
-Antes de publicar, confira também no navegador os links externos, as imagens, a navegação em celular, os dois idiomas, os dois temas, o assistente e os controles do Michel Rally. Serviços externos podem exigir login ou limitar verificações automáticas.
+`preview` é uma ferramenta de inspeção local; a hospedagem utiliza os arquivos de `dist/`.
 
-## Validação da preparação
+## Validação
 
-Verificações realizadas em **8 de novembro de 2026**:
+Além das verificações e do build, a revisão de uma alteração deve cobrir os temas, os dois idiomas, a persistência das preferências, o menu por teclado e toque, o assistente, os controles do jogo e o retrato interativo. Compare com as capturas de referência ao alterar estilos ou animações.
 
-- CSS idêntico ao original e seis imagens conferidas por SHA-256, sem alteração dos arquivos de imagem.
-- Estrutura, referências locais, 51 IDs, âncoras, símbolos SVG e sintaxe dos dois scripts aprovados por `npm run check`.
-- Comparação de geometria com o original em Chromium nas larguras de 320, 390, 768, 1024 e 1440 px, com imagens carregadas; sem diferenças de layout em português ou rolagem horizontal.
-- Temas e idiomas com persistência, menu por teclado, assistente, Rally e formulário verificados no navegador sem erros de JavaScript ou console na versão preparada.
-- Rally: início, salto, abaixamento, controles móveis, pausa, derrota, reinício e troca de idioma preservando o progresso. Os estados de vitória e as mensagens também foram verificados em um harness JavaScript isolado.
-- Formulário: campos obrigatórios, endereço de destino e codificação do assunto/corpo verificados em PT/EN, sem abrir aplicativo de e-mail nem enviar mensagens.
-- Revisão dos arquivos de publicação sem credenciais, tokens ou chaves privadas identificados. Evidências de testes e HTML original ficam fora do Git e de `public/`.
+As larguras de referência para revisão responsiva são 320, 375, 390, 430, 768, 1024, 1366 e 1920 px. Verifique rolagem horizontal, sobreposições, imagens, legibilidade e acesso aos controles. A aprovação do build isoladamente não comprova a experiência visual ou funcional. Links externos e aplicativos de e-mail também dependem de serviços ou configurações do visitante.
 
-Essa verificação em Chromium não substitui testes em aparelhos físicos, outros navegadores ou a conferência do endereço definitivo após um deploy autorizado.
+## Publicação no Netlify
 
-## Destinos externos
+O endereço público permanece [portifolio-profissional-michel.netlify.app](https://portifolio-profissional-michel.netlify.app/). O repositório canônico é [michel-fiquene1/portfolio-michel](https://github.com/michel-fiquene1/portfolio-michel).
 
-As demonstrações e os contatos abaixo responderam HTTP 200 na conferência desta preparação. Os dois repositórios específicos também foram confirmados pela API do GitHub.
+Configuração de produção:
 
-| Destino | Endereço |
-| --- | --- |
-| Fonte | [Space Grotesk — Google Fonts](https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap) |
-| Gestor Financeiro | [Demonstração](https://gestor-financeiro-michel.netlify.app/) · [Código](https://github.com/michelfiquene1-cmyk/gestor-financeiro) |
-| MM Negócios | [Catálogo](https://mm-negocios-catalogo.lovable.app/) |
-| Checklist de Tarefas | [Demonstração](https://checklist-de-tarefas-todolist.netlify.app/) · [Código](https://github.com/michelfiquene1-cmyk/CHECKLIST-de-TAREFAS----TO-DO-LIST) |
-| GitHub profissional | [michelfiquene1-cmyk](https://github.com/michelfiquene1-cmyk) |
-| LinkedIn | [Michel Fiquene](https://linkedin.com/in/michel-jorge-fiquene-196658417) |
-| WhatsApp | [Contato profissional](https://wa.me/5598988610446) |
-| E-mail | [michelfiquene1@gmail.com](mailto:michelfiquene1@gmail.com) |
+```toml
+[build]
+  command = "npm run build"
+  publish = "dist"
+```
 
-O cartão de Calculadora e Jogo de Adivinhação mantém o link para o perfil geral do GitHub: não foi identificado um repositório específico publicado para esses programas. O CaisGuard Fusion continua apresentado como proposta de hackathon, sem acrescentar um destino inexistente.
+O ambiente de build precisa de uma versão do Node compatível com as dependências. A integração com a branch de produção `main` deve usar o site existente no Netlify. Não é necessário criar outro site ou mudar o endereço público. A navegação utiliza âncoras da própria página.
 
-## Publicar no Netlify
+Publique a saída `dist/`, que contém os recursos processados pelo Vite. `public/` contém recursos de origem e não é mais o diretório final de publicação. Consulte a [documentação de configuração do Netlify](https://docs.netlify.com/build/configure-builds/file-based-configuration/) ao ajustar o ambiente.
 
-A configuração está em `netlify.toml`:
+## Manutenção
 
-| Configuração | Valor |
-| --- | --- |
-| Diretório base | Raiz do repositório |
-| Comando de build | Vazio |
-| Diretório de publicação | `public` |
-| Branch de produção | `main` |
+- Atualize conteúdo e traduções em `src/data/`, componentes em `src/components/` e estilos em `src/styles/`.
+- Mantenha fotografias e capturas em `public/assets/images/`, preservando os caminhos utilizados pelos componentes.
+- Execute `npm run check` e `npm run build` e revise as interações afetadas antes de enviar mudanças.
+- Não inclua credenciais em código, recursos públicos ou variáveis `VITE_*`: variáveis expostas ao cliente fazem parte do bundle entregue aos visitantes.
+- Backups locais, dependências, builds e evidências temporárias devem permanecer fora do versionamento conforme `.gitignore`.
 
-Após autorizar a publicação, é possível conectar o repositório `portfolio-michel` ao Netlify e selecionar a branch `main`. O Netlify utiliza o diretório de publicação declarado no arquivo de configuração. Consulte a [documentação oficial de configuração por arquivo](https://docs.netlify.com/build/configure-builds/file-based-configuration/).
+## Autor e contatos
 
-Para uma publicação manual autorizada, envie apenas a pasta `public`, que já contém `index.html` e os recursos necessários. Não envie a pasta inteira de trabalho, o arquivo original ou as evidências de testes.
+**Michel Fiquene** — tecnologia, desenvolvimento web e negócios, em São Luís, Maranhão.
 
-A criação de um repositório público, o envio dos arquivos ao GitHub e o deploy precisam respeitar a autorização do proprietário. Este projeto não inclui um comando que execute essas ações automaticamente.
+- [GitHub](https://github.com/michel-fiquene1)
+- [LinkedIn](https://www.linkedin.com/in/michel-jorge-fiquene-196658417/)
+- [E-mail: michelfiquene1@gmail.com](mailto:michelfiquene1@gmail.com)
+- [WhatsApp profissional](https://wa.me/5598988610446)
 
-## Manutenção e privacidade
-
-Edite o conteúdo, o CSS e o JavaScript em `public/index.html`; mantenha os caminhos relativos das imagens ao atualizar os recursos. Não coloque credenciais, tokens ou arquivos `.env` em `public/`: qualquer arquivo dessa pasta ficará acessível aos visitantes após a publicação.
-
-Os contatos profissionais exibidos no portfólio tornam-se públicos com o site. Revise esses dados e os destinos dos links antes de cada publicação.
-
-## Autoria
-
-Portfólio profissional de **Michel Fiquene**. Os textos, fotografias e demais materiais autorais são preservados como conteúdo do portfólio. Este repositório não concede uma licença de reutilização desses materiais.
+Textos, fotografias e demais materiais autorais integram o portfólio de Michel Fiquene. Este repositório não concede licença de reutilização desses materiais.

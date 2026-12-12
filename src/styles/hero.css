@@ -1,0 +1,96 @@
+/* All visual rules are restricted to the opening section. */
+#inicio {
+  --hero-bg: #090b11;
+  --hero-ink: #f2f1ed;
+  --hero-muted: #a8adbd;
+  --hero-line: rgba(220, 220, 231, .14);
+  max-width: none;
+  min-height: calc(100svh - 72px);
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  gap: clamp(12px, 3vw, 48px);
+  padding: 40px max(28px, calc((100vw - 1280px) / 2)) 62px;
+  background: radial-gradient(ellipse at 76% 44%, rgba(109, 79, 224, .07), transparent 52%), var(--hero-bg);
+  color: var(--hero-ink);
+  overflow: clip;
+  isolation: isolate;
+}
+:root[data-theme="light"] #inicio {
+  --hero-bg: #f4f2ed;
+  --hero-ink: #20212a;
+  --hero-muted: #575c6c;
+  --hero-line: rgba(45, 43, 65, .16);
+  background: radial-gradient(ellipse at 76% 44%, rgba(109, 79, 224, .035), transparent 52%), var(--hero-bg);
+}
+#inicio .hero-copy { position: relative; z-index: 2; min-width: 0; padding-bottom: 20px; }
+#inicio > .hero-copy:first-child { animation: none; }
+#inicio .badge { background: transparent; border-color: var(--hero-line); color: var(--ac2); }
+:root[data-theme="light"] #inicio .badge { color: #855100; }
+#inicio .hi { color: var(--hero-muted); font-size: 1.1rem; margin-top: 34px; }
+#inicio h1 { font-size: clamp(4.5rem, 8.5vw, 8rem); line-height: .94; letter-spacing: -.065em; margin: 14px 0 26px; }
+#inicio h1 span { color: var(--hero-ink); }
+#inicio .role { color: var(--hero-muted); font-size: clamp(1.05rem, 1.6vw, 1.4rem); max-width: 35ch; min-height: 3.3em; }
+#inicio .row { margin-top: 24px; gap: 10px; }
+#inicio .ib { background: transparent; border-color: var(--hero-line); color: var(--hero-muted); }
+#inicio .scroll { left: max(28px, calc((100vw - 1280px) / 2)); bottom: 22px; color: var(--hero-muted); font-size: .62rem; }
+#inicio .hero-portrait {
+  order: initial;
+  position: relative;
+  align-self: center;
+  justify-self: center;
+  width: min(100%, 610px, calc((100svh - 180px) * 68 / 93));
+  aspect-ratio: 68 / 93;
+  transform: none;
+  transform-style: flat;
+  transition: none;
+  margin: -14px 0 -24px;
+}
+#inicio .hero-portrait::before { display: none; }
+#inicio .hero-portrait img {
+  width: 100%; height: 100%; aspect-ratio: auto;
+  object-fit: cover; object-position: 50% 54%;
+  border-radius: 0; box-shadow: none; transform: none; animation: none;
+  mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+}
+#inicio .hero-portrait canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; mask-image: linear-gradient(to bottom, #000 85%, transparent); }
+#inicio .hero-code-ready img { opacity: 0; }
+#inicio .hero-motion {
+  position: absolute; bottom: 16px; right: 10px; z-index: 3;
+  display: grid; place-items: center; width: 44px; height: 44px;
+  padding: 0; border: 1px solid var(--hero-line); border-radius: 50%;
+  font: 600 .95rem / 1 system-ui, sans-serif;
+  color: var(--hero-muted); background: var(--hero-bg); cursor: pointer;
+}
+#inicio .hero-motion[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  #inicio .hero-copy > * { animation: hero-copy-reveal 650ms cubic-bezier(.23, 1, .32, 1) backwards; }
+  #inicio .hero-copy .hi { animation-delay: 60ms; }
+  #inicio .hero-copy h1 { animation-delay: 120ms; }
+  #inicio .hero-copy .role { animation-delay: 200ms; }
+  #inicio .hero-copy .row { animation-delay: 260ms; }
+}
+@keyframes hero-copy-reveal {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 860px) {
+  #inicio { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding-inline: 24px; gap: 8px; }
+  #inicio h1 { font-size: clamp(3.6rem, 8.5vw, 6rem); }
+  #inicio .hero-portrait { order: initial; width: 100%; }
+}
+@media (max-width: 600px) {
+  #inicio { grid-template-columns: minmax(0, 1fr); padding: 22px 22px 56px; gap: 8px; }
+  #inicio .hero-portrait { order: -1; width: min(100%, 300px); margin: -8px 0 8px; }
+  #inicio .hero-copy { padding-bottom: 0; }
+  #inicio h1 { font-size: clamp(3.5rem, 15.5vw, 5.4rem); margin: 12px 0 18px; }
+  #inicio .hi { margin-top: 20px; }
+  #inicio .role { font-size: 1.05rem; min-height: 3.3em; max-width: calc(100% - 70px); }
+  #inicio .row { gap: 10px; margin-top: 18px; max-width: calc(100% - 70px); }
+  #inicio .scroll { display: none; }
+  #inicio .hero-motion { bottom: 22px; right: 0; }
+}
+@media (max-width: 360px) {
+  #inicio { padding-inline: 18px; }
+  #inicio .hero-portrait { width: 260px; }
+  #inicio h1 { font-size: 3.3rem; }
+  #inicio .role { min-height: 4.95em; }
+}

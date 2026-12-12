@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Michel Fiquene | Portfólio</title>
+    <meta
+      name="description"
+      content="Portfólio de Michel Fiquene, estudante de Análise e Desenvolvimento de Sistemas e Administração. Python, desenvolvimento web e negócios."
+    />
+    <link rel="icon" type="image/jpeg" href="assets/images/michel-logo.jpg" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+    />
+
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("th") === "light" ? "light" : "dark";
+        document.documentElement.lang =
+          localStorage.getItem("lg") === "en" ? "en" : "pt-BR";
+      } catch {
+        document.documentElement.dataset.theme = "dark";
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
